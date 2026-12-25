@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Trang Troll Vui 😜</title>
+<style>
+  :root{
+    --card: rgba(255,255,255,.06);
+    --line: rgba(255,255,255,.14);
+    --text: #f6f1ff;
+    --muted: #c6b9e8;
+    --pink: #ff5ec4;
+    --orange: #ffb84d;
+    --cyan: #6ee7ff;
+    --green: #8dffa8;
+    --accent: linear-gradient(135deg,#ff5ec4,#ffb84d);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0; padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    background:#120a2c;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 8% -12%, rgba(112,45,200,.75) 0%, transparent 62%),
+      radial-gradient(820px 520px at 102% 0%, rgba(160,32,110,.62) 0%, transparent 58%),
+      radial-gradient(900px 620px at 50% 118%, rgba(22,84,150,.6) 0%, transparent 62%),
+      linear-gradient(160deg,#150b33 0%, #1d0f3f 45%, #120a2c 100%);
+  }
+  .blob{position:fixed; border-radius:50%; filter:blur(70px); opacity:.32; pointer-events:none; z-index:0}
+  .blob-1{width:240px; height:240px; background:#ff4fc3; top:-70px; left:-80px; animation:drift 9s ease-in-out infinite alternate}
+  .blob-2{width:280px; height:280px; background:#2fb7ff; bottom:-110px; right:-90px; animation:drift 11s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0) scale(1)} to{transform:translate(44px,34px) scale(1.14)}}
+
+  .app{position:relative; z-index:1; width:100%; max-width:720px; margin:0 auto; padding:22px 16px 30px}
+
+  .hero{text-align:center}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11px; letter-spacing:.5px; font-weight:800; text-transform:uppercase;
+    color:#ffe7a8; background:rgba(255,184,77,.12); border:1px solid rgba(255,184,77,.35);
+    padding:6px 12px; border-radius:999px;
+  }
+  h1{
+    margin:12px 0 8px;
+    font-size:clamp(27px, 6.6vw, 42px);
+    font-weight:900; letter-spacing:-.5px; line-height:1.12;
+    text-shadow:0 4px 24px rgba(255,94,196,.3);
+  }
+  h1 .grad{
+    background:linear-gradient(92deg,#ff7bd5 0%, #ffb84d 48%, #6ee7ff 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .wiggle{display:inline-block; animation:wiggle 1.8s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(-8deg) scale(1)} 50%{transform:rotate(10deg) scale(1.12)}}
+  .sub{margin:0 auto; max-width:530px; color:var(--muted); font-size:14px; line-height:1.55}
+
+  .tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:18px 0 14px}
+  .tab{
+    font-family:inherit; font-size:13.5px; font-weight:800; white-space:nowrap;
+    color:var(--text); background:rgba(255,255,255,.06); border:1px solid var(--line);
+    padding:10px 14px; border-radius:999px; cursor:pointer;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    touch-action:manipulation;
+  }
+  .tab:hover{background:rgba(255,255,255,.13); transform:translateY(-1px)}
+  .tab:active{transform:scale(.96)}
+  .tab.active{
+    background:var(--accent); color:#241033; border-color:transparent;
+    box-shadow:0 6px 20px rgba(255,94,196,.38);
+  }
+
+  .panel{
+    background:var(--card); border:1px solid var(--line); border-radius:24px; padding:18px;
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+    animation:fadeUp .28s ease both;
+  }
+  .panel-head{margin-bottom:14px}
+  .panel-head h2{margin:0 0 5px; font-size:20px; font-weight:900; letter-spacing:-.2px}
+  .panel-head p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.55}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  @keyframes popIn{from{opacity:0; transform:scale(.92)} to{opacity:1; transform:scale(1)}}
+  @keyframes bob{from{transform:translateY(0)} to{transform:translateY(-7px)}}
+  @keyframes bounce{from{transform:translateY(0) scale(1)} to{transform:translateY(-10px) scale(1.06)}}
+
+  .btn{
+    font-family:inherit; font-weight:800; font-size:15px; border:none; border-radius:14px;
+    padding:12px 20px; cursor:pointer; touch-action:manipulation;
+    transition:transform .12s ease, box-shadow .15s ease, filter .2s ease, background .2s ease;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn.primary{
+    background:var(--accent); color:#2a0f3a;
+    box-shadow:0 8px 24px rgba(255,94,196,.35);
+  }
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--line)}
+  .btn.ghost:hover{background:rgba(255,255,255,.14)}
+  .btn.big{font-size:17px; padding:15px 26px; border-radius:16px}
+  .big-emoji{font-size:56px; line-height:1; animation:bob 1.8s ease-in-out infinite}
+  .tiny{font-size:12px; color:var(--muted); margin:10px 0 0; line-height:1.5}
+
+  /* 1. Nút chạy trốn */
+  .arena{
+    position:relative; height:330px; border-radius:20px; overflow:hidden;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(circle at 20% 18%, rgba(255,94,196,.2), transparent 46%),
+      radial-gradient(circle at 82% 78%, rgba(110,231,255,.18), transparent 46%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 12px, transparent 12px 24px),
+      #190f38;
+  }
+  .arena-hud{
+    position:absolute; top:12px; left:0; right:0; z-index:3; pointer-events:none;
+    text-align:center; padding:0 12px;
+    font-size:13px; font-weight:800; color:#ffe1b0; line-height:1.4;
+    text-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .run-btn{
+    position:absolute; left:50%; top:55%; transform:translate(-50%,-50%); z-index:2;
+    font-family:inherit; font-weight:900; font-size:16.5px; letter-spacing:.4px; white-space:nowrap;
+    color:#2a0f3a; background:linear-gradient(135deg,#ff7bd5,#ffb84d);
+    border:none; border-radius:18px; padding:15px 24px; cursor:pointer;
+    box-shadow:0 10px 28px rgba(255,94,196,.45), inset 0 -3px 0 rgba(0,0,0,.12);
+    transition:left .14s cubic-bezier(.2,.9,.3,1.3), top .14s cubic-bezier(.2,.9,.3,1.3),
+               background .25s ease, box-shadow .25s ease, color .25s ease;
+    touch-action:manipulation; user-select:none; -webkit-user-select:none;
+  }
+  .run-btn.tired{
+    background:linear-gradient(135deg,#c3bcd4,#938aa8); color:#2a2140;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+    animation:pant .6s ease-in-out infinite alternate;
+  }
+  @keyframes pant{from{transform:translate(-50%,-50%) scale(1)} to{transform:translate(-50%,-50%) scale(1.055)}}
+  .arena-win{
+    position:absolute; inset:0; z-index:4; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:22px;
+    background:radial-gradient(circle at 50% 35%, rgba(255,94,196,.28), rgba(25,15,56,.93) 66%);
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+    animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .arena-win .win-emoji{font-size:52px; line-height:1; animation:bounce .8s ease-in-out infinite alternate}
+  .arena-win h3{margin:8px 0 6px; font-size:21px; font-weight:900}
+  .arena-win p{margin:0 0 16px; color:var(--muted); font-size:14px; line-height:1.55}
+
+  /* 2. Tải 1 tỷ */
+  .money-box{
+    position:relative; overflow:hidden; min-height:262px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    border-radius:20px; border:1px solid var(--line); padding:22px 18px;
+    background:radial-gradient(circle at 50% 0%, rgba(141,255,168,.13), transparent 62%), #190f38;
+  }
+  .money-start, .money-done{display:flex; flex-direction:column; align-items:center; animation:popIn .3s cubic-bezier(.2,1.4,.4,1) both}
+  .money-done h3{margin:10px 0 8px; font-size:24px; font-weight:900}
+  .money-done p{margin:0 0 18px; color:var(--muted); font-size:14px; line-height:1.6; max-width:400px}
+  .money-run{width:100%; max-width:470px; text-align:left; animation:popIn .25s ease both}
+  .money-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px}
+  #moneyPct{
+    font-size:27px; font-weight:900; white-space:nowrap; min-width:86px;
+    background:linear-gradient(90deg,#8dffa8,#6ee7ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  #moneyStatus{flex:1; text-align:right; font-size:13px; color:var(--muted); line-height:1.35; min-height:1.35em}
+  .progress{height:16px; border-radius:99px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.1); overflow:hidden}
+  .progress-fill{
+    position:relative; height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,#8dffa8,#6ee7ff,#ff7bd5);
+    box-shadow:0 0 18px rgba(110,231,255,.55);
+    transition:width .12s linear;
+  }
+  .progress-fill::after{
+    content:""; position:absolute; inset:0; border-radius:99px;
+    background:repeating-linear-gradient(120deg, rgba(255,255,255,.28) 0 8px, transparent 8px 18px);
+    background-size:200% 100%; animation:stripes .7s linear infinite;
+  }
+  @keyframes stripes{from{background-position:0 0} to{background-position:26px 0}}
+  .money-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; font-size:13px; color:var(--muted)}
+  .money-meta b{color:#fff; font-weight:800}
+  .link-btn{
+    background:none; border:none; padding:4px; font-family:inherit; font-size:13px; font-weight:800;
+    color:#ff9bbf; text-decoration:underline; text-underline-offset:3px; cursor:pointer; touch-action:manipulation;
+  }
+  #moneyCancelMsg{min-height:1.5em; color:#ffcf8a; font-weight:700; margin:8px 0 0}
+
+  /* 3. Câu hỏi troll */
+  .quiz-box{
+    display:flex; flex-direction:column; min-height:278px; border-radius:20px; border:1px solid var(--line);
+    padding:18px; background:radial-gradient(circle at 100% 0%, rgba(179,136,255,.17), transparent 56%), #190f38;
+  }
+  .quiz-progress{display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:12px; font-weight:800; color:var(--muted)}
+  .dots{display:flex; gap:6px; margin-left:auto}
+  .dot{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.16); transition:background .2s ease, transform .2s ease}
+  .dot.now{background:#ffb84d; transform:scale(1.3)}
+  .dot.done{background:#ff5ec4}
+  .quiz-q{font-size:20px; font-weight:900; line-height:1.4; margin-bottom:16px; animation:fadeUp .25s ease both}
+  .quiz-options{display:flex; flex-direction:column; gap:10px}
+  .opt{
+    font-family:inherit; text-align:left; font-size:15px; font-weight:800; color:var(--text);
+    background:rgba(255,255,255,.06); border:1.5px solid var(--line); border-radius:14px;
+    padding:13px 16px; cursor:pointer; touch-action:manipulation;
+    transition:transform .12s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+  }
+  .opt:not(:disabled):hover{background:rgba(255,255,255,.12); border-color:rgba(255,184,77,.65); transform:translateX(4px)}
+  .opt:not(:disabled):active{transform:scale(.98)}
+  .opt:disabled{cursor:default}
+  .opt.chosen{background:linear-gradient(135deg, rgba(255,94,196,.32), rgba(255,184,77,.32)); border-color:#ffb84d; opacity:1}
+  .opt.dim{opacity:.38}
+  .quiz-reaction{margin-top:14px; padding-top:14px; border-top:1px dashed rgba(255,255,255,.16); animation:popIn .3s cubic-bezier(.2,1.4,.4,1) both}
+  .quiz-reaction p{margin:0 0 14px; font-size:16px; font-weight:800; line-height:1.55; color:#ffe9c2}
+  .quiz-end{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px 0; animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both}
+  .quiz-end p{margin:10px 0 18px; max-width:430px; font-size:16.5px; font-weight:800; line-height:1.6}
+
+  /* 4. Gương thần */
+  .mirror-box{display:flex; flex-direction:column; align-items:center; gap:14px}
+  .mirror{
+    position:relative; overflow:hidden; width:100%; max-width:430px; min-height:212px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    padding:20px; border-radius:22px; border:2px solid rgba(255,255,255,.22);
+    background:linear-gradient(150deg, rgba(110,231,255,.17), rgba(179,136,255,.15) 46%, rgba(255,94,196,.17));
+    box-shadow:inset 0 0 40px rgba(255,255,255,.08), 0 10px 35px rgba(0,0,0,.3);
+    transition:box-shadow .4s ease, border-color .4s ease;
+  }
+  .mirror.scanning{
+    border-color:rgba(110,231,255,.7);
+    box-shadow:inset 0 0 40px rgba(110,231,255,.16), 0 0 36px rgba(110,231,255,.38);
+  }
+  .mirror.wow{
+    border-color:rgba(255,184,77,.85);
+    box-shadow:inset 0 0 52px rgba(255,184,77,.17), 0 0 46px rgba(255,94,196,.48);
+  }
+  .mirror-face{font-size:64px; line-height:1; filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)); transition:transform .3s ease}
+  .mirror.scanning .mirror-face{animation:bob .8s ease-in-out infinite alternate}
+  .mirror.wow .mirror-face{animation:bounce .7s ease-in-out infinite alternate}
+  .mirror-text{margin-top:10px; min-height:2.8em; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; line-height:1.5; color:#eef4ff; max-width:370px}
+  .mirror.wow .mirror-text{font-size:18.5px; color:#fff3cf}
+  .scanline{
+    position:absolute; left:0; right:0; top:-50px; height:48px; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(110,231,255,.36), transparent);
+    animation:scan 1.1s linear infinite;
+  }
+  @keyframes scan{0%{top:-50px} 100%{top:100%}}
+  .mirror-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
+  .mirror-stats{width:100%; max-width:430px; display:grid; gap:8px}
+  .stat{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 14px; border-radius:13px; border:1px solid var(--line);
+    background:rgba(255,255,255,.06); font-size:13.5px; font-weight:700; color:var(--muted);
+    animation:slideIn .35s ease both;
+  }
+  .stat b{color:#ffe08a; font-weight:900; text-align:right}
+  @keyframes slideIn{from{opacity:0; transform:translateY(9px)} to{opacity:1; transform:none}}
+
+  /* 5. Quà bí ẩn (Rickroll) */
+  .gift-box{
+    position:relative; overflow:hidden; min-height:262px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    border-radius:20px; border:1px solid var(--line); padding:22px 18px;
+    background:radial-gradient(circle at 50% 0%, rgba(255,184,77,.16), transparent 60%), #190f38;
+  }
+  .gift-stage, .gift-loading{
+    width:100%; display:flex; flex-direction:column; align-items:center;
+    animation:popIn .3s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .gift-emoji{font-size:68px; line-height:1; animation:giftWobble 1.6s ease-in-out infinite}
+  @keyframes giftWobble{0%,100%{transform:rotate(-6deg) scale(1)} 50%{transform:rotate(6deg) scale(1.1)}}
+  .gift-emoji.spinning{animation:giftSpin .8s ease-in-out infinite}
+  @keyframes giftSpin{0%,100%{transform:rotate(-12deg) scale(1)} 50%{transform:rotate(12deg) scale(1.15)}}
+  .gift-text{margin:12px 0 16px; color:var(--muted); font-size:14px; line-height:1.55; font-weight:700; max-width:400px}
+  .gift-loading .progress{width:100%; max-width:360px; margin-top:2px}
+  .gift-video{width:100%; display:flex; flex-direction:column; align-items:center; animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both}
+  .video-frame{
+    width:100%; max-width:560px; aspect-ratio:16/9; border-radius:16px; overflow:hidden;
+    background:#000; border:2px solid rgba(255,184,77,.65);
+    box-shadow:0 12px 36px rgba(0,0,0,.45), 0 0 36px rgba(255,184,77,.25);
+  }
+  .video-frame iframe{display:block; width:100%; height:100%; border:0}
+  .gift-reveal{margin:14px 0 12px; font-size:15px; font-weight:800; line-height:1.55; color:#ffe9c2}
+  .gift-reveal b{color:#fff}
+  .gift-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
+  .link-out{text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
+
+  .foot{margin-top:16px; text-align:center; font-size:12px; line-height:1.5; color:rgba(255,255,255,.46)}
+
+  #confetti{position:fixed; inset:0; z-index:99; overflow:hidden; pointer-events:none}
+  .confetti-piece{position:absolute; top:-26px; display:block; animation:confettiFall linear forwards}
+  @keyframes confettiFall{
+    0%{transform:translate(0,-10px) rotate(0deg); opacity:1}
+    100%{transform:translate(var(--dx,0px), 106vh) rotate(var(--rot,360deg)); opacity:.85}
+  }
+
+  @media (max-width:420px){
+    .app{padding:16px 12px 24px}
+    .panel{padding:14px; border-radius:20px}
+    .tab{font-size:12.5px; padding:9px 12px}
+    .panel-head h2{font-size:18.5px}
+    .arena{height:310px}
+    .quiz-box{padding:16px 14px}
+    .quiz-q{font-size:18.5px}
+    .run-btn{font-size:15.5px; padding:14px 20px}
+    .mirror{min-height:196px; padding:16px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="blob blob-1" aria-hidden="true"></div>
+<div class="blob blob-2" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<main class="app">
+  <header class="hero">
+    <div class="badge">✨ 100% vô hại • không virus • không hack</div>
+    <h1>TRANG <span class="grad">TROLL VUI</span> <span class="wiggle">😜</span></h1>
+    <p class="sub">Mấy trò trêu vui vui để chọc bạn bè (và chính bạn). Chọn một tab rồi bấm thử đi!</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Chọn trò troll">
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="dodge">🏃 Nút chạy trốn</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="billion">💸 Tải 1 tỷ</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="quiz">🤔 Câu hỏi troll</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="mirror">🪞 Gương thần</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="gift">🎁 Quà bí ẩn</button>
+  </nav>
+
+  <!-- 1. Nút chạy trốn -->
+  <section class="panel active" id="panel-dodge" role="tabpanel">
+    <div class="panel-head">
+      <h2>🏃 Nút chạy trốn</h2>
+      <p>Bấm thử vào nút đi. Nó… hơi nhát. Bắt được nó 10 lần là thắng!</p>
+    </div>
+    <div class="arena" id="arena">
+      <div class="arena-hud" id="dodgeMsg">Số lần trượt: 0/10</div>
+      <button class="run-btn" id="runBtn" type="button">BẤM ĐI! 👉</button>
+      <div class="arena-win" id="dodgeWin" hidden>
+        <div class="win-emoji">🎉</div>
+        <h3>Bạn bắt được nó rồi!</h3>
+        <p>Phần thưởng: một nụ cười 😁<br>(và biết đâu là 1 tỷ ở tab kế bên 👀)</p>
+        <button class="btn primary" id="dodgeReset" type="button">Chơi lại 🔁</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Tải 1 tỷ -->
+  <section class="panel" id="panel-billion" role="tabpanel">
+    <div class="panel-head">
+      <h2>💸 Tải 1 tỷ</h2>
+      <p>Nhận ngay 1.000.000.000đ miễn phí! (Tin tao đi, tao không lừa đâu 😌)</p>
+    </div>
+    <div class="money-box">
+      <div class="money-start" id="moneyStart">
+        <div class="big-emoji">💸</div>
+        <button class="btn primary big" id="moneyStartBtn" type="button" style="margin-top:14px">NHẬN 1 TỶ NGAY 🤑</button>
+        <p class="tiny">Không cần STK, không cần mật khẩu, không cần… tiền.</p>
+      </div>
+      <div class="money-run" id="moneyRun" hidden>
+        <div class="money-top">
+          <span id="moneyPct">0%</span>
+          <span id="moneyStatus">Đang khởi động két tiền...</span>
+        </div>
+        <div class="progress"><div class="progress-fill" id="moneyFill"></div></div>
+        <div class="money-meta">
+          <span>Đã nhận: <b id="moneyGot">0đ</b></span>
+          <button class="link-btn" id="moneyCancel" type="button">Huỷ tải</button>
+        </div>
+        <p id="moneyCancelMsg"></p>
+      </div>
+      <div class="money-done" id="moneyDone" hidden>
+        <div class="big-emoji">🤡</div>
+        <h3>TRÊU THÔI! 😂</h3>
+        <p>Làm gì có 1 tỷ. Nhưng bạn vừa có thêm một nụ cười và mất vài giây cuộc đời — lời quá rồi còn gì!</p>
+        <button class="btn primary" id="moneyAgain" type="button">Trêu lại lần nữa 🔁</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Câu hỏi troll -->
+  <section class="panel" id="panel-quiz" role="tabpanel">
+    <div class="panel-head">
+      <h2>🤔 Câu hỏi troll</h2>
+      <p>Trả lời thật lòng nha, câu nào cũng có đáp án đúng hết á 😏</p>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div id="quizStage">
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-reaction" id="quizReaction" aria-live="polite" hidden>
+          <p id="quizReactionText"></p>
+          <button class="btn primary" id="quizNext" type="button">Tiếp tục ➡️</button>
+        </div>
+      </div>
+      <div class="quiz-end" id="quizEnd" hidden>
+        <div class="big-emoji">🎉</div>
+        <p id="quizEndText"></p>
+        <button class="btn primary" id="quizAgain" type="button">Chơi lại 🔁</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Gương thần -->
+  <section class="panel" id="panel-mirror" role="tabpanel">
+    <div class="panel-head">
+      <h2>🪞 Gương thần</h2>
+      <p>Soi thử xem hôm nay bạn đẹp cỡ nào. Không cần bật camera đâu, gương thần biết thừa 😌</p>
+    </div>
+    <div class="mirror-box">
+      <div class="mirror" id="mirror">
+        <div class="mirror-face" id="mirrorFace">🪞</div>
+        <div class="mirror-text" id="mirrorText" aria-live="polite">Gương thần đang chờ bạn...</div>
+        <div class="scanline" id="mirrorScan" hidden></div>
+      </div>
+      <div class="mirror-actions">
+        <button class="btn primary" id="mirrorStart" type="button">Bắt đầu soi ✨</button>
+        <button class="btn ghost" id="mirrorAgain" type="button" hidden>Đo lại 🔁</button>
+      </div>
+      <div class="mirror-stats" id="mirrorStats" hidden></div>
+    </div>
+  </section>
+
+  <!-- 5. Quà bí ẩn (Rickroll) -->
+  <section class="panel" id="panel-gift" role="tabpanel">
+    <div class="panel-head">
+      <h2>🎁 Quà bí ẩn</h2>
+      <p>Tao có giấu một món quà đặc biệt trong đây. Bấm mở thử đi, không lừa đâu 😇</p>
+    </div>
+    <div class="gift-box">
+      <div class="gift-stage" id="giftStage">
+        <div class="gift-emoji">🎁</div>
+        <p class="gift-text">Một món quà cực kỳ bí mật đang chờ bạn...</p>
+        <button class="btn primary big" id="giftOpen" type="button">MỞ QUÀ NGAY 🎉</button>
+      </div>
+      <div class="gift-loading" id="giftLoading" hidden>
+        <div class="gift-emoji spinning">🎁</div>
+        <p class="gift-text" id="giftLoadText">Đang mở hộp quà...</p>
+        <div class="progress"><div class="progress-fill" id="giftFill"></div></div>
+      </div>
+      <div class="gift-video" id="giftVideo" hidden>
+        <div class="video-frame">
+          <iframe id="rickFrame" title="Video quà bí ẩn" src="about:blank"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="gift-reveal">🎤 <b>BẠN VỪA BỊ RICKROLL!</b> 😂<br>Never gonna give you up, never gonna let you down… 🎶</p>
+        <div class="gift-actions">
+          <button class="btn ghost" id="giftReplay" type="button">Trêu đứa khác 🔁</button>
+          <a class="btn ghost link-out" id="rickLink" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            target="_blank" rel="noopener noreferrer">Mở trên YouTube ↗</a>
+        </div>
+        <p class="tiny">Nếu video không tự hiện trong khung, bấm "Mở trên YouTube" để xem trực tiếp nha.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Made with 😜 — không virus, không hack, chỉ troll cho vui.<br>Chơi xong nhớ chỉ cho bạn bè cùng bị troll nha!</p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ===== Confetti ===== */
+  var confettiLayer = $('confetti');
+  function celebrate(count){
+    var colors = ['#ff5ec4','#ffb84d','#6ee7ff','#8dffa8','#b388ff','#fff06b'];
+    for (var i = 0; i < count; i++){
+      var p = document.createElement('i');
+      p.className = 'confetti-piece';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDelay = (Math.random() * 0.25) + 's';
+      p.style.animationDuration = (1.7 + Math.random() * 1.2) + 's';
+      p.style.setProperty('--dx', (Math.random() * 180 - 90) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      var w = 6 + Math.random() * 6;
+      p.style.width = w + 'px';
+      p.style.height = (w * (1.1 + Math.random())) + 'px';
+      if (Math.random() < 0.3) p.style.borderRadius = '50%';
+      confettiLayer.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); }, 3600); })(p);
+    }
+  }
+
+  /* ===== Tabs ===== */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var target = tab.dataset.tab;
+      tabs.forEach(function(t){
+        var on = (t === tab);
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function(p){
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+      if (target !== 'gift' && giftState !== 'idle') resetGift();
+      if (target === 'dodge') requestAnimationFrame(clampRunBtn);
+    });
+  });
+
+  /* ===== 1. Nút chạy trốn ===== */
+  var arena = $('arena'), runBtn = $('runBtn'), dodgeMsg = $('dodgeMsg');
+  var dodgeWin = $('dodgeWin'), dodgeReset = $('dodgeReset');
+  var DODGE_MAX = 10;
+  var dodgeLines = ['', 'Trượt rồi 😂', 'Chậm quá 😝', 'Nhanh hơn nào! ⚡', 'Mắt tinh ghê 👀',
+    'Suýt trúng rồi đó!', 'Nó né giỏi ghê 😜', 'Cố lên, sắp tới rồi!', 'Nó bắt đầu đổ mồ hôi 💦',
+    'Sắp bắt được rồi! 🔥', 'Nó đuối rồi kìa 😩'];
+  var dodges = 0, dodgeWon = false, lastDodge = 0;
+
+  function runBounds(){
+    var w = arena.clientWidth, h = arena.clientHeight;
+    var bw = runBtn.offsetWidth, bh = runBtn.offsetHeight;
+    var pad = 10, topPad = 62;
+    var minX = bw / 2 + pad;
+    var maxX = Math.max(minX, w - bw / 2 - pad);
+    var minY = topPad + bh / 2;
+    var maxY = Math.max(minY, h - bh / 2 - pad);
+    return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
+  }
+  function placeRunBtn(x, y){
+    if (!arena.clientWidth) return;
+    var b = runBounds();
+    var cx = Math.min(b.maxX, Math.max(b.minX, x));
+    var cy = Math.min(b.maxY, Math.max(b.minY, y));
+    runBtn.style.left = cx.toFixed(1) + 'px';
+    runBtn.style.top = cy.toFixed(1) + 'px';
+  }
+  function centerRunBtn(){
+    placeRunBtn(arena.clientWidth / 2, arena.clientHeight / 2 + 14);
+  }
+  function clampRunBtn(){
+    if (dodgeWon || !arena.clientWidth) return;
+    if (!/px$/.test(runBtn.style.left)) { centerRunBtn(); return; }
+    placeRunBtn(parseFloat(runBtn.style.left), parseFloat(runBtn.style.top));
+  }
+  function moveRunBtn(){
+    var b = runBounds();
+    var curX = parseFloat(runBtn.style.left) || arena.clientWidth / 2;
+    var curY = parseFloat(runBtn.style.top) || arena.clientHeight / 2;
+    var nx = curX, ny = curY;
+    for (var i = 0; i < 40; i++){
+      var tx = b.minX + Math.random() * (b.maxX - b.minX);
+      var ty = b.minY + Math.random() * (b.maxY - b.minY);
+      nx = tx; ny = ty;
+      if (Math.hypot(tx - curX, ty - curY) > Math.min(95, arena.clientWidth * 0.24)) break;
+    }
+    runBtn.style.left = nx.toFixed(1) + 'px';
+    runBtn.style.top = ny.toFixed(1) + 'px';
+  }
+  function updateDodgeHud(){
+    if (dodges >= DODGE_MAX){
+      dodgeMsg.textContent = 'Nó kiệt sức rồi! Bấm vào nó đi 👇';
+    } else {
+      dodgeMsg.textContent = 'Số lần trượt: ' + dodges + '/' + DODGE_MAX +
+        (dodgeLines[dodges] ? ' • ' + dodgeLines[dodges] : '');
+    }
+  }
+  function tryDodge(){
+    if (dodgeWon || dodges >= DODGE_MAX) return;
+    var now = performance.now();
+    if (now - lastDodge < 160) return;
+    lastDodge = now;
+    dodges++;
+    if (dodges >= DODGE_MAX){
+      runBtn.classList.add('tired');
+      runBtn.textContent = '😩 Bấm đi mà...';
+      moveRunBtn();
+    } else {
+      moveRunBtn();
+    }
+    updateDodgeHud();
+  }
+  function winDodge(){
+    if (dodgeWon) return;
+    dodgeWon = true;
+    runBtn.hidden = true;
+    dodgeWin.hidden = false;
+    celebrate(70);
+  }
+  function resetDodge(){
+    dodges = 0; dodgeWon = false; lastDodge = 0;
+    runBtn.hidden = false;
+    runBtn.classList.remove('tired');
+    runBtn.textContent = 'BẤM ĐI! 👉';
+    dodgeWin.hidden = true;
+    updateDodgeHud();
+    requestAnimationFrame(centerRunBtn);
+  }
+  runBtn.addEventListener('pointerenter', function(e){
+    if (e.pointerType === 'mouse' && dodges < DODGE_MAX) tryDodge();
+  });
+  runBtn.addEventListener('pointerdown', function(e){
+    if (dodges >= DODGE_MAX || dodgeWon) return;
+    e.preventDefault();
+    tryDodge();
+  });
+  runBtn.addEventListener('click', function(){
+    if (dodgeWon) return;
+    if (dodges >= DODGE_MAX) winDodge();
+    else tryDodge();
+  });
+  dodgeReset.addEventListener('click', resetDodge);
+
+  /* ===== 2. Tải 1 tỷ ===== */
+  var moneyStart = $('moneyStart'), moneyRun = $('moneyRun'), moneyDone = $('moneyDone');
+  var moneyPct = $('moneyPct'), moneyFill = $('moneyFill'), moneyGot = $('moneyGot');
+  var moneyStatus = $('moneyStatus'), moneyCancelMsg = $('moneyCancelMsg');
+  var moneyStatuses = [
+    'Đang kết nối tới ngân hàng...', 'Đang đếm tiền...', 'Đang xin phép mẹ cho nhận...',
+    'Đang tìm chỗ cất tiền...', 'Ngân hàng hỏi: "Mày là ai?"...', 'Đang thương lượng với két sắt...',
+    'Đang in thêm tiền... (suỵt)', 'Đang xếp tiền vào bao tải...', 'Còn 1% nữa thôi, cố lên...',
+    'Đang chờ duyệt... sắp xong rồi nha...', 'Đừng tắt máy, sắp nhận được rồi...'
+  ];
+  var cancelLines = ['Không huỷ được đâu 😈', 'Muộn rồi bạn ơi 😜', 'Nút này chỉ để trang trí thôi 😂',
+    'Cố lên, sắp xong rồi mà 😏', 'Bình tĩnh, tiền sắp về ví rồi 💸'];
+  var moneyRaf = 0, moneyStartTs = 0, moneyStatusTimer = 0, moneyFinishTimer = 0;
+  var moneyStatusIdx = 0, cancelIdx = 0, moneyRunning = false;
+
+  function cycleMoneyStatus(){
+    moneyStatus.textContent = moneyStatuses[moneyStatusIdx % moneyStatuses.length];
+    moneyStatusIdx++;
+    moneyStatusTimer = setTimeout(cycleMoneyStatus, 1150);
+  }
+  function stopMoneyTimers(){
+    cancelAnimationFrame(moneyRaf);
+    clearTimeout(moneyStatusTimer);
+    clearTimeout(moneyFinishTimer);
+    moneyRaf = 0; moneyStatusTimer = 0; moneyFinishTimer = 0;
+  }
+  function startMoney(){
+    stopMoneyTimers();
+    moneyStart.hidden = true;
+    moneyDone.hidden = true;
+    moneyRun.hidden = false;
+    moneyCancelMsg.textContent = '';
+    moneyRunning = true;
+    moneyStatusIdx = 0;
+    cancelIdx = 0;
+    cycleMoneyStatus();
+    moneyFill.style.width = '0%';
+    moneyPct.textContent = '0%';
+    moneyGot.textContent = '0đ';
+    moneyStartTs = performance.now();
+    moneyRaf = requestAnimationFrame(tickMoney);
+    moneyFinishTimer = setTimeout(finishMoney, 10000);
+  }
+  function tickMoney(now){
+    if (!moneyRunning) return;
+    var t = Math.min(10, (now - moneyStartTs) / 1000);
+    var p;
+    if (t < 3.2){
+      var x = t / 3.2;
+      p = 99 * (1 - Math.pow(1 - x, 2.2));
+    } else {
+      p = 99 + 0.9 * (1 - Math.pow(0.5, (t - 3.2) / 2.4));
+    }
+    p = Math.min(99.9, p);
+    moneyFill.style.width = p.toFixed(2) + '%';
+    moneyPct.textContent = (p >= 99 ? p.toFixed(1) : Math.floor(p)) + '%';
+    moneyGot.textContent = Math.floor(1e9 * p / 100).toLocaleString('vi-VN') + 'đ';
+    moneyRaf = requestAnimationFrame(tickMoney);
+  }
+  function finishMoney(){
+    if (!moneyRunning) return;
+    moneyRunning = false;
+    stopMoneyTimers();
+    moneyPct.textContent = '99.9%';
+    moneyFill.style.width = '99.9%';
+    moneyRun.hidden = true;
+    moneyDone.hidden = false;
+    celebrate(45);
+  }
+  $('moneyStartBtn').addEventListener('click', startMoney);
+  $('moneyAgain').addEventListener('click', startMoney);
+  $('moneyCancel').addEventListener('click', function(){
+    if (!moneyRunning) return;
+    moneyCancelMsg.textContent = cancelLines[cancelIdx % cancelLines.length];
+    cancelIdx++;
+  });
+
+  /* ===== 3. Câu hỏi troll ===== */
+  var quizData = [
+    { q: 'Bạn đã ngủ chưa? 😴', opts: [
+      { t: 'Rồi 😴', r: 'Ngủ rồi mà vẫn bấm vào đây hả? Dậy đi bạn ơi 😂' },
+      { t: 'Chưa 😳', r: 'Chưa ngủ thì tranh thủ ngủ đi, người ta ngủ hết rồi kìa 😴' }
+    ]},
+    { q: '1 + 1 bằng mấy? 🧮', opts: [
+      { t: '2', r: 'Đúng rồi, giỏi quá 👏 (mà câu này của lớp 1 mà ta?)' },
+      { t: '3', r: 'Ừ... cũng đúng nếu bạn đang mơ ngủ 😂' },
+      { t: 'Bằng mấy cũng được', r: 'Chuẩn luôn! Miễn bạn thấy vui là được 😎' }
+    ]},
+    { q: 'Bạn có thông minh không? 🧠', opts: [
+      { t: 'Có 😎', r: 'Biết ngay mà, nhìn phát là thấy 😌' },
+      { t: 'Không 🙈', r: 'Khiêm tốn ghê! Ai bấm vào trang này cũng thông minh hết á 😉' }
+    ]},
+    { q: 'Trang này có vui không? 😜', opts: [
+      { t: 'Vui 😄', r: 'Vậy là nhiệm vụ troll thành công rồi 🎉' },
+      { t: 'Không vui 😒', r: 'Trêu thôi mà, đừng giận nha 🥺👉👈' }
+    ]}
+  ];
+  var quizEnding = '🎉 Chúc mừng! Bạn đã vượt qua bài kiểm tra troll. Bạn là người tuyệt vời nhất đang xem màn hình này 💖';
+  var quizProgress = $('quizProgress'), quizStage = $('quizStage'), quizQ = $('quizQ');
+  var quizOptions = $('quizOptions'), quizReaction = $('quizReaction');
+  var quizReactionText = $('quizReactionText'), quizNext = $('quizNext');
+  var quizEnd = $('quizEnd'), quizEndText = $('quizEndText');
+  var quizIdx = 0;
+
+  function renderQuizProgress(){
+    var dots = quizData.map(function(_, i){
+      return '<span class="dot ' + (i < quizIdx ? 'done' : '') + ' ' + (i === quizIdx ? 'now' : '') + '"></span>';
+    }).join('');
+    quizProgress.innerHTML = '<span>Câu ' + Math.min(quizIdx + 1, quizData.length) + '/' +
+      quizData.length + '</span><span class="dots">' + dots + '</span>';
+  }
+  function renderQuiz(){
+    var q = quizData[quizIdx];
+    renderQuizProgress();
+    quizStage.hidden = false;
+    quizEnd.hidden = true;
+    quizQ.textContent = q.q;
+    quizReaction.hidden = true;
+    quizOptions.innerHTML = '';
+    q.opts.forEach(function(opt){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = opt.t;
+      b.addEventListener('click', function(){ chooseQuiz(opt, b); });
+      quizOptions.appendChild(b);
+    });
+    quizNext.textContent = (quizIdx === quizData.length - 1) ? 'Xem kết quả 🎁' : 'Tiếp tục ➡️';
+  }
+  function chooseQuiz(opt, btn){
+    Array.prototype.forEach.call(quizOptions.children, function(c){
+      c.disabled = true;
+      c.classList.add(c === btn ? 'chosen' : 'dim');
+    });
+    quizReactionText.textContent = opt.r;
+    quizReaction.hidden = false;
+  }
+  quizNext.addEventListener('click', function(){
+    if (quizIdx < quizData.length - 1){
+      quizIdx++;
+      renderQuiz();
+    } else {
+      quizProgress.innerHTML = '<span>Hoàn thành 🏆</span><span class="dots">' +
+        quizData.map(function(){ return '<span class="dot done"></span>'; }).join('') + '</span>';
+      quizStage.hidden = true;
+      quizEnd.hidden = false;
+      quizEndText.textContent = quizEnding;
+      celebrate(80);
+    }
+  });
+  $('quizAgain').addEventListener('click', function(){
+    quizIdx = 0;
+    renderQuiz();
+  });
+
+  /* ===== 4. Gương thần ===== */
+  var mirror = $('mirror'), mirrorFace = $('mirrorFace'), mirrorText = $('mirrorText');
+  var mirrorScan = $('mirrorScan'), mirrorStart = $('mirrorStart'), mirrorAgain = $('mirrorAgain');
+  var mirrorStats = $('mirrorStats');
+  var mirrorSteps = [
+    { icon: '👀', text: 'Đang quét khuôn mặt...' },
+    { icon: '📐', text: 'Đang đo nét đẹp...' },
+    { icon: '✨', text: 'Đang phân tích nụ cười...' },
+    { icon: '👑', text: 'Đang so sánh với thần tượng...' },
+    { icon: '🥁', text: 'Đang tổng hợp kết quả...' }
+  ];
+  var mirrorStatsData = [
+    ['Nụ cười', '1000/100 💯'],
+    ['Độ tự tin', 'MAX ⚡'],
+    ['Sức hút', 'Vượt giới hạn đo 🧲'],
+    ['Độ đáng yêu', 'Không thể đếm xuể 🥰'],
+    ['Độ troll', '10/10 😜']
+  ];
+  var mirrorTimers = [], mirrorBusy = false;
+
+  function startMirror(){
+    if (mirrorBusy) return;
+    mirrorBusy = true;
+    mirrorTimers.forEach(function(t){ clearTimeout(t); });
+    mirrorTimers = [];
+    mirror.classList.remove('wow');
+    mirror.classList.add('scanning');
+    mirrorScan.hidden = false;
+    mirrorStats.hidden = true;
+    mirrorStats.innerHTML = '';
+    mirrorStart.hidden = true;
+    mirrorAgain.hidden = true;
+    var i = 0;
+    function step(){
+      if (i < mirrorSteps.length){
+        mirrorFace.textContent = mirrorSteps[i].icon;
+        mirrorText.textContent = mirrorSteps[i].text;
+        i++;
+        mirrorTimers.push(setTimeout(step, 850));
+      } else {
+        finishMirror();
+      }
+    }
+    step();
+  }
+  function finishMirror(){
+    mirrorBusy = false;
+    mirror.classList.remove('scanning');
+    mirror.classList.add('wow');
+    mirrorScan.hidden = true;
+    mirrorFace.textContent = '😍';
+    mirrorText.textContent = 'KẾT QUẢ: Bạn là người đẹp nhất màn hình này!';
+    mirrorStats.innerHTML = '';
+    mirrorStatsData.forEach(function(pair, idx){
+      var row = document.createElement('div');
+      row.className = 'stat';
+      row.style.animationDelay = (idx * 0.08) + 's';
+      var k = document.createElement('span'); k.textContent = pair[0];
+      var v = document.createElement('b'); v.textContent = pair[1];
+      row.appendChild(k); row.appendChild(v);
+      mirrorStats.appendChild(row);
+    });
+    mirrorStats.hidden = false;
+    mirrorAgain.hidden = false;
+    celebrate(70);
+  }
+  mirrorStart.addEventListener('click', startMirror);
+  mirrorAgain.addEventListener('click', startMirror);
+
+  /* ===== 5. Quà bí ẩn (Rickroll) ===== */
+  var giftStage = $('giftStage'), giftLoading = $('giftLoading'), giftVideo = $('giftVideo');
+  var giftOpen = $('giftOpen'), giftReplay = $('giftReplay');
+  var giftLoadText = $('giftLoadText'), giftFill = $('giftFill'), rickFrame = $('rickFrame');
+  var RICK_URL = 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
+  var giftLines = ['Đang mở hộp quà...', 'Đang gỡ nơ...', 'Đang kiểm tra bên trong...',
+    'Đang tải video đặc biệt...', 'Sắp xong rồi, đừng đi đâu nha...'];
+  var giftTimers = [], giftState = 'idle';
+
+  function clearGiftTimers(){
+    giftTimers.forEach(function(t){ clearTimeout(t); });
+    giftTimers = [];
+  }
+  function resetGift(){
+    clearGiftTimers();
+    giftState = 'idle';
+    giftStage.hidden = false;
+    giftLoading.hidden = true;
+    giftVideo.hidden = true;
+    giftFill.style.transition = 'none';
+    giftFill.style.width = '0%';
+    rickFrame.src = 'about:blank';
+  }
+  function showGiftVideo(){
+    clearGiftTimers();
+    giftState = 'video';
+    giftLoading.hidden = true;
+    giftVideo.hidden = false;
+    rickFrame.src = RICK_URL;
+    celebrate(60);
+  }
+  function openGift(){
+    if (giftState === 'loading') return;
+    clearGiftTimers();
+    giftState = 'loading';
+    giftStage.hidden = true;
+    giftVideo.hidden = true;
+    giftLoading.hidden = false;
+    giftFill.style.transition = 'none';
+    giftFill.style.width = '0%';
+    void giftFill.offsetWidth;
+    giftFill.style.transition = 'width 1.8s cubic-bezier(.2,.8,.2,1)';
+    giftFill.style.width = '100%';
+    giftLoadText.textContent = giftLines[0];
+    var start = performance.now(), total = 1800;
+    function tickGift(){
+      var frac = Math.min(1, (performance.now() - start) / total);
+      if (frac >= 1){ showGiftVideo(); return; }
+      var idx = Math.min(giftLines.length - 1, Math.floor(frac * giftLines.length));
+      giftLoadText.textContent = giftLines[idx];
+      giftTimers.push(setTimeout(tickGift, 140));
+    }
+    giftTimers.push(setTimeout(tickGift, 140));
+  }
+  giftOpen.addEventListener('click', openGift);
+  giftReplay.addEventListener('click', resetGift);
+
+  renderQuiz();
+  requestAnimationFrame(centerRunBtn);
+  window.addEventListener('resize', function(){ requestAnimationFrame(clampRunBtn); });
+  window.addEventListener('load', function(){ requestAnimationFrame(centerRunBtn); });
+})();
+</script>
+</body>
+</html>
