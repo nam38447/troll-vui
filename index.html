@@ -280,15 +280,28 @@
   .gift-loading .progress{width:100%; max-width:360px; margin-top:2px}
   .gift-video{width:100%; display:flex; flex-direction:column; align-items:center; animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both}
   .video-frame{
-    width:100%; max-width:560px; aspect-ratio:16/9; border-radius:16px; overflow:hidden;
-    background:#000; border:2px solid rgba(255,184,77,.65);
+    position:relative; width:100%; max-width:560px; line-height:0;
+    border-radius:16px; overflow:hidden; background:#000;
+    border:2px solid rgba(255,184,77,.65);
     box-shadow:0 12px 36px rgba(0,0,0,.45), 0 0 36px rgba(255,184,77,.25);
   }
-  .video-frame iframe{display:block; width:100%; height:100%; border:0}
+  .video-frame video{display:block; width:100%; height:auto; max-height:72vh; background:#000}
+  .video-bigplay{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    display:flex; align-items:center; justify-content:center;
+    width:76px; height:76px; padding:0 0 0 6px; border:none; border-radius:50%;
+    font-size:31px; line-height:1; color:#2a0f3a; cursor:pointer; touch-action:manipulation;
+    background:linear-gradient(135deg,#ffd36b,#ff7bd5);
+    box-shadow:0 10px 30px rgba(0,0,0,.5), 0 0 0 5px rgba(255,255,255,.18);
+    animation:playPulse 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes playPulse{
+    from{box-shadow:0 10px 30px rgba(0,0,0,.5), 0 0 0 4px rgba(255,255,255,.2)}
+    to{box-shadow:0 10px 30px rgba(0,0,0,.5), 0 0 0 13px rgba(255,255,255,.06)}
+  }
   .gift-reveal{margin:14px 0 12px; font-size:15px; font-weight:800; line-height:1.55; color:#ffe9c2}
   .gift-reveal b{color:#fff}
   .gift-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
-  .link-out{text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
 
   .foot{margin-top:16px; text-align:center; font-size:12px; line-height:1.5; color:rgba(255,255,255,.46)}
 
@@ -449,17 +462,18 @@
       </div>
       <div class="gift-video" id="giftVideo" hidden>
         <div class="video-frame">
-          <iframe id="rickFrame" title="Video quà bí ẩn" src="about:blank"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <video id="rickVideo" playsinline controls preload="metadata" poster="poster.jpg">
+            <source src="rickroll.mp4" type="video/mp4">
+            Trình duyệt của bạn không phát được video này 😢
+          </video>
+          <button class="video-bigplay" id="rickBigPlay" type="button" aria-label="Phát video">▶</button>
         </div>
         <p class="gift-reveal">🎤 <b>BẠN VỪA BỊ RICKROLL!</b> 😂<br>Never gonna give you up, never gonna let you down… 🎶</p>
         <div class="gift-actions">
           <button class="btn ghost" id="giftReplay" type="button">Trêu đứa khác 🔁</button>
-          <a class="btn ghost link-out" id="rickLink" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-            target="_blank" rel="noopener noreferrer">Mở trên YouTube ↗</a>
+          <button class="btn ghost" id="giftRewind" type="button">Xem lại từ đầu 🔂</button>
         </div>
-        <p class="tiny">Nếu video không tự hiện trong khung, bấm "Mở trên YouTube" để xem trực tiếp nha.</p>
+        <p class="tiny">Video nằm ngay trong trang, không cần mở YouTube đâu nha 😎</p>
       </div>
     </div>
   </section>
@@ -842,9 +856,9 @@
 
   /* ===== 5. Quà bí ẩn (Rickroll) ===== */
   var giftStage = $('giftStage'), giftLoading = $('giftLoading'), giftVideo = $('giftVideo');
-  var giftOpen = $('giftOpen'), giftReplay = $('giftReplay');
-  var giftLoadText = $('giftLoadText'), giftFill = $('giftFill'), rickFrame = $('rickFrame');
-  var RICK_URL = 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
+  var giftOpen = $('giftOpen'), giftReplay = $('giftReplay'), giftRewind = $('giftRewind');
+  var giftLoadText = $('giftLoadText'), giftFill = $('giftFill');
+  var rickVideo = $('rickVideo'), rickBigPlay = $('rickBigPlay');
   var giftLines = ['Đang mở hộp quà...', 'Đang gỡ nơ...', 'Đang kiểm tra bên trong...',
     'Đang tải video đặc biệt...', 'Sắp xong rồi, đừng đi đâu nha...'];
   var giftTimers = [], giftState = 'idle';
@@ -852,6 +866,22 @@
   function clearGiftTimers(){
     giftTimers.forEach(function(t){ clearTimeout(t); });
     giftTimers = [];
+  }
+  function stopGiftVideo(){
+    try {
+      rickVideo.pause();
+      rickVideo.currentTime = 0;
+    } catch (e) {}
+  }
+  function playRick(){
+    try {
+      var p = rickVideo.play();
+      if (p && typeof p.catch === 'function'){
+        p.catch(function(){ rickBigPlay.hidden = false; });
+      }
+    } catch (e) {
+      rickBigPlay.hidden = false;
+    }
   }
   function resetGift(){
     clearGiftTimers();
@@ -861,14 +891,15 @@
     giftVideo.hidden = true;
     giftFill.style.transition = 'none';
     giftFill.style.width = '0%';
-    rickFrame.src = 'about:blank';
+    stopGiftVideo();
   }
   function showGiftVideo(){
     clearGiftTimers();
     giftState = 'video';
     giftLoading.hidden = true;
     giftVideo.hidden = false;
-    rickFrame.src = RICK_URL;
+    try { rickVideo.currentTime = 0; } catch (e) {}
+    playRick();
     celebrate(60);
   }
   function openGift(){
@@ -894,6 +925,16 @@
     }
     giftTimers.push(setTimeout(tickGift, 140));
   }
+  rickBigPlay.addEventListener('click', playRick);
+  rickVideo.addEventListener('play', function(){ rickBigPlay.hidden = true; });
+  rickVideo.addEventListener('pause', function(){
+    if (giftState === 'video') rickBigPlay.hidden = false;
+  });
+  rickVideo.addEventListener('ended', function(){ rickBigPlay.hidden = false; });
+  giftRewind.addEventListener('click', function(){
+    try { rickVideo.currentTime = 0; } catch (e) {}
+    playRick();
+  });
   giftOpen.addEventListener('click', openGift);
   giftReplay.addEventListener('click', resetGift);
 
